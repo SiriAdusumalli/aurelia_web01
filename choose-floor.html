@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Residences — Choose Your Floor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Main Tower View -->
+  <main class="tower-view" id="towerView">
+    <div class="tower-stage" id="towerStage">
+      <img src="photos/tower.webp" alt="Aurelia Tower at Dusk" class="tower-img" id="towerImg" />
+      <svg class="floor-overlay" id="floorOverlay" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div class="floor-tooltip" id="floorTooltip">Level 8</div>
+
+    <!-- Frosted-Glass Control Panel -->
+    <aside class="control-panel" aria-label="Floor selection">
+      <div>
+        <div class="panel-eyebrow">Aurelia Residences</div>
+        <h1 class="panel-title">Choose your floor</h1>
+      </div>
+
+      <div class="panel-stats">
+        <div class="stat-block">
+          <div class="stat-label">Level</div>
+          <div class="stat-value gold" id="panelLevel">8</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-label">Price</div>
+          <div class="stat-value" id="panelPrice">$1,450,000</div>
+        </div>
+        <div class="stat-block full">
+          <div class="stat-label">Home Type</div>
+          <div class="stat-value" id="panelType">2-Bedroom Horizon</div>
+        </div>
+      </div>
+
+      <div class="slider-wrap">
+        <div class="slider-header">
+          <span id="sliderMinLabel">Level 8</span>
+          <span id="sliderMaxLabel">Level 19</span>
+        </div>
+        <input type="range" class="floor-slider" id="floorSlider" min="8" max="19" value="8" step="1" />
+      </div>
+
+      <button class="btn-enter" id="enterBtn" type="button">Enter Residence</button>
+    </aside>
+  </main>
+
+  <!-- Soft Warm Flash Overlay -->
+  <div class="warm-flash" id="warmFlash"></div>
+
+  <!-- Inside Apartment View -->
+  <section class="apartment-view" id="apartmentView" aria-hidden="true">
+    <div class="room-stage" id="roomStage">
+      <img src="" alt="Apartment Interior" class="room-image-normal" id="roomImageNormal" />
+      <canvas class="room-canvas-360" id="roomCanvas360"></canvas>
+    </div>
+
+    <div class="apartment-topbar">
+      <div class="apartment-badge" id="apartmentBadge">Level 8 — 2-Bedroom Horizon</div>
+      <button class="btn-back" id="backBtn" type="button">Back to tower</button>
+    </div>
+
+    <div class="room-hint" id="roomHint">Drag to look around 360°</div>
+
+    <nav class="room-switcher" id="roomSwitcher" aria-label="Rooms"></nav>
+  </section>
+</body>
+</html>
